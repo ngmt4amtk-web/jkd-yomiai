@@ -1,23 +1,19 @@
-import {actions,groups,bandText,pia,ways,bands,labels} from './moves.mjs'
+import {actions,groups,bandText,pia,ways} from './moves.mjs'
 
-export const seconds=[
-  '危ない箱も、返しの準備があれば開けられる。',
-  '当てに行くな。覗け。まずは反応を見るんだ。',
-  'いい札も元気なうちは受け流される。疲れか崩れを待て。',
-  'まず2枚。どちらを切るか、息と間合いで決めよう。',
-  '当たりは一度取ると空になる。同じ筋は二度通らない。',
-  '截とは、相手が入る瞬間を止めること。起こり、動きの途中、引き際、気の緩みを見よう。',
-  '2.5は長い一打だけが届く帯。相手のジャブはまだ届かない。',
-  '遠すぎると反応はない。深すぎると返される。'
-]
+export function displayDetail(m) {
+  return m.detail.replaceAll('一帯近くへ','一段階近くへ').replaceAll('一帯近くから','一段階近くから').replaceAll('一帯遠くへ','一段階遠くへ')
+}
 export function help(icon) {
-  const steps=[
-    ['probe','覗いて、箱を開ける','＋ 穴が開く　0 守るだけ　− 返される'],
-    ['note','癖を見つけて、手札に','＋は1回、同じ−は2回。待っても札になる。'],
-    ['pulse','朱が強く、気配が合う拍に切る','疲れと崩れが好機。同じ箱を覗くと鈍る。'],
-    ['wait','気配が二つなら、どちらかが嘘','読みノートで、前に見た動きと照らそう。']
+  const sections=[
+    ['pulse','勝ち方','相手の体力を0にすれば勝ちです。3ラウンド、各8拍が終わるまで決着しなければ、与えたダメージの合計が得点になり、得点の高い方が勝ちます。'],
+    ['wait','1拍の流れ','相手の気配と間合いを見て、下のボタンから行動を選びます。1回行動すると1拍が進み、相手も動いて結果が表示されます。'],
+    ['probe','4つのボタン','「覗く」は相手の反応を探り、「間合い」は距離を変えます。「打つ」は攻撃、「待つ」は相手の動きに合わせます。上の技名から使う技を変えられます。間合いの技は選ぶとすぐ実行されます。'],
+    ['note','気配と読みノート','気配は相手が動く前のクセで、試合ごとに変わります。下の記録で「踏み込み」が多ければ、「待つ」で迎えるチャンスです。二つ出たら片方は嘘です。読みノートには二つ同時に出たときの記録も残ります。'],
+    ['probe','札','覗いて隙があれば攻め札、同じ条件で2回返されると返し札、迎え撃つと迎え札を得ます。守りには攻め札、指定の技には返し札、攻めや踏み込みには迎え札を、札の間合いで一度だけ使えます。',
+      '「元」は見つけたきっかけで、確かめた回数が多いほど当たりやすい一方、同じ所を覗き直すと札が鈍ります。相手の息は疲れの目安で、息が荒いほど札がよく効き、相手が崩れた時も効きが増します。'],
+    ['pulse','間合い','数字が大きいほど近くなります。2.5（ロング）では長い技だけが届き、普通のジャブはまだ届きません。5は接触する距離です。']
   ]
-  return `<div class="learn">${steps.map(([sym,t,d])=>`<section>${icon(sym)}<div><b>${t}</b><p>${d}</p></div></section>`).join('')}
+  return `<div class="learn">${sections.map(([sym,t,...paragraphs])=>`<section>${icon(sym)}<div><b>${t}</b>${paragraphs.map(p=>`<p>${p}</p>`).join('')}</div></section>`).join('')}
     <details class="timing"><summary>札の切り時と四つの機会</summary>
       <p>攻め札は自分から仕掛け、守りの癖を突く。返し札は札に書かれた技だけ、迎え札は相手の攻めか入りに合う。返し・迎えの拍を読み違えると次の拍に隙が残る。</p>
       <ul><li><strong>起こり</strong>　気配から攻めの準備を読み、ストップヒット。</li>
@@ -26,13 +22,10 @@ export function help(icon) {
       <li><strong>気の緩み</strong>　休憩明けの一拍と相手が当てた直後。攻め札と単発が強い。</li></ul>
       <p>待ち続けると迎え札が鈍る相手もいる。組みの壁はフェイントで迎え札を外す。</p>
     </details>
-    <h3>距離の帯</h3><div class="bands compact">${bands.map((d,i)=>`<div class="${d===2.5?'long here':''}"><b>${d}</b>${labels[i]}</div>`).join('')}</div>
-    <p>2.5は長い武器だけが届く。帯5では組まれる。</p>
-    <h3>五つの攻め筋</h3>
-    ${[['SDA / SAA','単発。外を取れば角度がつく。'],['ABC','当てたら方向を変えて追撃。'],['HIA','近くで手を制す。'],['PIA','読まれた技をずらして通す。'],['ABD','誘って、次の拍に迎え撃つ。']].map(([k,t])=>`<div class="key"><b>${k}</b>${t}</div>`).join('')}
-    <p class="tip">下のボタンで1拍。技名 ▾ で技を替える。</p></div>`
+    <details><summary>もっと知りたい人へ</summary><h3>五つの攻め筋</h3>
+    ${[['単発','一つの技で打つ。外を取れば角度がつく。'],['連携','当てたら方向を変えて追撃する。'],['手を制す','近くで相手の手を押さえて打つ。'],['段階的な攻め','読まれた技をずらして通す。'],['誘い','相手を誘い、次の拍に迎え撃つ。']].map(([k,t])=>`<div class="key"><b>${k}</b>${t}</div>`).join('')}</details></div>`
 }
-export function use(m) {
+function use(m) {
   if(pia[m.id]) return 'PIA'
   if(['trap','scoop'].includes(m.id)) return 'HIA'
   if(m.group==='hit') return 'SDA / SAA → ABC'
@@ -42,8 +35,7 @@ export function use(m) {
   return m.id==='lure'?'ABD':'SDA / ABD'
 }
 export function catalogue() {
-  return `<div class="catalogue"><p class="legend">${Object.entries(ways).map(([k,v])=>k+' '+v).join('　')}</p>
+  return `<div class="catalogue"><p class="legend">${Object.entries(ways).map(([k,v])=>v+'（'+k+'）').join('　')}</p>
     ${['hit','wait','probe','foot'].map(g=>`<h3>${groups[g]}</h3>
-      <ul>${actions.filter(m=>m.group===g).map(m=>`<li><strong>${m.name}</strong><small>帯 ${m.id==='out'?'2〜4':bandText(m.reach)}　${use(m)}</small>${m.detail}</li>`).join('')}</ul>`).join('')}
-    <h3>セコンドの言葉</h3>${seconds.map(t=>`<blockquote>${t}</blockquote>`).join('')}</div>`
+      <ul>${actions.filter(m=>m.group===g).map(m=>`<li><strong>${m.name}</strong><small>間合い ${m.id==='out'?'2〜4':bandText(m.reach)}　${use(m).replace(/[A-Z]+/g,k=>ways[k]+'（'+k+'）')}</small>${displayDetail(m)}</li>`).join('')}</ul>`).join('')}</div>`
 }
