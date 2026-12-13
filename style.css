@@ -78,7 +78,10 @@ h1{font-size:min(26vw,120px);line-height:1.2;letter-spacing:.02em;-webkit-text-s
 .stage .arena{position:absolute;inset:0}
 .condition{position:absolute;inset:0 14px auto;font-size:13px;color:#ffc3a6;text-shadow:0 1px 3px #000;font-weight:bold}
 .condition span,.breath{display:flex;align-items:center;gap:5px}
-.condition span+span{color:var(--paper)}
+.condition .wind{color:var(--paper);white-space:nowrap}
+.condition{flex-direction:column;align-items:flex-end;gap:3px}
+.condition .states{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px 6px;max-width:100%}
+.condition .states i{font-style:normal;white-space:nowrap;background:#000b;padding:1px 6px;border-radius:3px}
 .summaryBeat{margin-bottom:12px}
 .result,.last,.summaryBeat{display:grid;gap:2px;overflow-wrap:anywhere;font:14px/1.4 sans-serif;color:#ccd8e8;background:#111c2b;padding:6px 12px}
 .result{position:absolute;inset:50% 6px auto;z-index:3;opacity:0;pointer-events:none;transform:translateY(-50%);transition:opacity .12s;background:#070e1af5;border:1px solid #6e839a;box-shadow:0 5px 24px #0009;text-align:center;padding:10px;font-size:16px}
@@ -221,8 +224,6 @@ li strong{color:var(--paper)}
 .chain .row span{color:#ffefdb}
 .pass{margin-top:6px;width:100%;color:#b3c1d0}
 .row span b{white-space:nowrap;padding-left:4px}
-.condition span{max-width:70%}
-.condition span+span{white-space:nowrap}
 .tell p{overflow-wrap:anywhere}
 @media(max-width:400px){
   .route{font-size:11px}

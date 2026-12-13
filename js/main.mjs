@@ -162,7 +162,7 @@ function match() {
   <div class="goal">相手の体力を0にするか、3ラウンドの合計得点で上回ろう</div>
   ${metrics()}
   <div class="stage">${arena(s.foe)}
-    <div class="condition"><span>${state.join(' ・ ')}</span><span>${icon('pulse')}${breath(s)}｜荒いほど札が効く</span></div>
+    <div class="condition"><span class="wind">${icon('pulse')}${breath(s)}｜荒いほど札が効く</span><span class="states">${state.map(t=>`<i>${t}</i>`).join('')}</span></div>
     <div class="result" aria-live="polite"></div></div>
   ${lastLine()}<div class="rangeInfo">${distance()}</div>
   <div class="tell">${cues()}<p class="tip">${tip}</p></div>
