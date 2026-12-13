@@ -132,7 +132,8 @@ function hint() {
 function lastLine(ev) {
   if(!ev) return '気配を見て、次の一手を選ぶ'
   const e=ev.follow||ev
-  return `${badge(e)} ${short[ev.id]||ev.name} × ${intents[ev.intent]}　${ev.timing||e.title}`
+  const text=ev.follow?[e.title,ev.timing].filter(Boolean).join('・'):(ev.timing||e.title)
+  return `${badge(e)} ${short[ev.id]||ev.name} × ${intents[ev.intent]}　${text}`
 }
 function badge(ev){
   return ev.way?`<small class="way">${ev.way} ${ways[ev.way]}</small>`:''
