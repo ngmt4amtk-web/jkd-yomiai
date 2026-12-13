@@ -3,17 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d15">
-<meta name="author" content="Claude Code（Opus 5.5）・Codex（Astra 6.3）">
-<meta name="description" content="相手の気配を読み、見つけた穴を手札にして戦う、一拍ずつの対戦ゲーム。">
-<meta name="keywords" content="截拳道,読み合い,五つの攻め筋">
+<meta name="theme-color" content="#0b1320">
+<meta name="author" content="Codex">
+<meta name="description" content="相手をタップして打つ。左右に払って間合いを変える、5本先取のスパーリング。">
+<meta name="keywords" content="截拳道,読み合い,スパーリング,JKD">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
-<title>截拳道　五つの攻め筋</title>
+<link rel="stylesheet" href="spar.css">
+<title>截拳道　スパーリング</title>
 </head>
 <body>
-<main id="app"></main>
-<dialog id="sheet"></dialog>
-<script type="module" src="js/main.mjs"></script>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M0 30 16 2h7L7 30zm11 0L27 2h12L23 30z"/></svg>截拳道<span>SPARRING</span></h1>
+    <button id="menu" aria-label="メニュー"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </header>
+  <section id="hud" aria-label="得点">
+    <div class="side"><b>あなた</b><strong id="you">0</strong><div class="marks" id="mine"></div></div>
+    <div class="goal">5本先取</div>
+    <div class="side rival"><b id="name"></b><strong id="them">0</strong><div class="marks" id="theirs"></div></div>
+  </section>
+  <div id="stage">
+    <div id="scene"></div>
+    <div id="pointer">タップ</div>
+    <div id="impact" aria-hidden="true"></div>
+    <div id="clock"><i></i></div>
+  </div>
+  <section id="coach" aria-live="polite" aria-atomic="true">
+    <div id="cue"></div>
+    <div id="hint"></div>
+  </section>
+  <div id="controls">
+    <button data-act="back"><svg viewBox="0 0 48 36"><path d="M21 4 5 18l16 14M6 18h29M32 6h10M32 30h10"/></svg>下がる</button>
+    <button data-act="in"><svg viewBox="0 0 48 36"><path d="m27 4 16 14-16 14M42 18H13M16 6H6M16 30H6"/></svg>入る</button>
+    <button data-act="hit"><svg viewBox="0 0 48 36"><path d="m13 23-4-7 1-8q1-4 6-3l3 2q0-5 6-4l3 2q6-3 9 3l3 1q3 1 2 7l-4 7-5 3-1 6H15zM19 7l-1 7m10-9-1 9m10-6-2 7M12 22l4-7h11q3 6-6 6l-1 3m-5 3h17"/></svg>打つ</button>
+  </div>
+  <footer id="footer">左右にスワイプで移動　·　タップで打つ</footer>
+</main>
+<dialog id="options">
+  <form method="dialog"><h2>スパーリング</h2><button aria-label="閉じる">×</button></form>
+  <p>先に5本取れば勝ち。相手をタップで打つ。右に払うと前へ、左に払うと後ろへ動く。</p>
+  <label><input type="checkbox" id="tips">操作ヒント<span>慣れた動きは非表示</span></label>
+  <label><input type="checkbox" id="auto">実戦モード<span>待っても相手が動く</span></label>
+  <h3>相手を選んで最初から</h3>
+  <div id="roster"></div>
+  <a href="v2/index.html">前の版「五つの攻め筋」で遊ぶ</a>
+</dialog>
+<dialog id="finish">
+  <p id="outcome"></p><h2 id="verdict"></h2>
+  <div id="score"></div>
+  <button id="next">次の相手へ</button>
+  <button id="retry">もう一度</button>
+  <button id="change">相手を選ぶ</button>
+</dialog>
+<script type="module" src="play.mjs"></script>
 </body>
 </html>
